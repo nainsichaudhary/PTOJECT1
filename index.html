@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUNNU DIKHA❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #fff0f6;
+            font-family: "Poppins", sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 80px;
+            font-size: 2.5rem;
+            color: #ff4d88;
+            opacity: 0;
+            transition: 1s ease-in-out;
+        }
+
+        button {
+            margin-top: 40px;
+            padding: 12px 28px;
+            border: none;
+            font-size: 1.1rem;
+            background: #ff69b4;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff85c2;
+            transform: scale(1.05);
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            color: #ff3399;
+            font-size: 20px;
+            animation: floatUp 4s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 0.9; }
+            100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Surprise Box */
+        .box {
+            width: 85%;
+            max-width: 350px;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(255, 0, 90, 0.2);
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Bouncing heart */
+        .big-heart {
+            font-size: 50px;
+            animation: bounce 1.2s infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        #moreLove {
+            display: none;
+            margin-top: 15px;
+            color: #ff4d88;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="msg">NUNNU DIKHA❤️</h1>
+    <button onclick="showLove()">Click Me</button>
+
+    <!-- Surprise Box -->
+    <div class="box" id="surpriseBox">
+        <div class="big-heart">💗</div>
+        <p style="font-size:1.1rem; color:#ff4d88; margin:0;">
+            JLDIIII DIKHA 💕
+        </p>
+
+        <button onclick="showMore()">Another Surprise</button>
+
+        <p id="moreLove">JBARDASTI KARUUU 😘💖</p>
+    </div>
+
+    <script>
+        function showLove() {
+            document.getElementById("msg").style.opacity = "1";
+            document.getElementById("surpriseBox").style.display = "block";
+        }
+
+        function showMore() {
+            document.getElementById("moreLove").style.display = "block";
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
